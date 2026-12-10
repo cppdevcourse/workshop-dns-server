@@ -21,10 +21,10 @@ std::uint16_t Flags::GetBits(const Flags::Bits bits) const
     case Bits::OPCODE:
     {
         std::bitset<4> result{};
-        result[0] = bitset[14];
-        result[1] = bitset[13];
-        result[2] = bitset[12];
-        result[3] = bitset[11];
+        result[3] = bitset[14];
+        result[2] = bitset[13];
+        result[1] = bitset[12];
+        result[0] = bitset[11];
         return result.to_ulong();
     }
     case Bits::AA:
@@ -44,10 +44,10 @@ std::uint16_t Flags::GetBits(const Flags::Bits bits) const
     case Bits::RCODE:
     {
         std::bitset<4> result{};
-        result[0] = bitset[3];
-        result[1] = bitset[2];
-        result[2] = bitset[1];
-        result[3] = bitset[0];
+        result[3] = bitset[3];
+        result[2] = bitset[2];
+        result[1] = bitset[1];
+        result[0] = bitset[0];
         return result.to_ulong();
     }
     }
@@ -64,10 +64,10 @@ void Flags::SetBits(const Flags::Bits bits, const std::uint16_t value)
     case Bits::OPCODE:
     {
         std::bitset<4> bitset{value};
-        result[14] = bitset[0];
-        result[13] = bitset[1];
-        result[12] = bitset[2];
-        result[11] = bitset[3];
+        result[14] = bitset[3];
+        result[13] = bitset[2];
+        result[12] = bitset[1];
+        result[11] = bitset[0];
         break;
     }
     case Bits::AA:
@@ -94,10 +94,10 @@ void Flags::SetBits(const Flags::Bits bits, const std::uint16_t value)
     case Bits::RCODE:
     {
         std::bitset<4> bitset{value};
-        result[3] = bitset[0];
-        result[2] = bitset[1];
-        result[1] = bitset[2];
-        result[0] = bitset[3];
+        result[3] = bitset[3];
+        result[2] = bitset[2];
+        result[1] = bitset[1];
+        result[0] = bitset[0];
         break;
     }
     }
@@ -140,8 +140,8 @@ void Query::ParseHeader(const std::vector<std::byte>& bytes)
     std::memcpy(&header.numberOfAuthorityRRs, bytes.data() + 8, 2);
     header.numberOfAuthorityRRs = ntohs(header.numberOfAuthorityRRs);
 
-    std::memcpy(&header.numberOfAuthorityRRs, bytes.data() + 10, 2);
-    header.numberOfAuthorityRRs = ntohs(header.numberOfAuthorityRRs);
+    std::memcpy(&header.numberOfAdditionalRRs, bytes.data() + 10, 2);
+    header.numberOfAdditionalRRs = ntohs(header.numberOfAdditionalRRs);
 }
 
 void Query::ParseQuestion(const std::vector<std::byte>& bytes)

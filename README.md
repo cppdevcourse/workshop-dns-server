@@ -33,8 +33,8 @@
 - response.
 
 Первые 12 байт обоих этих пакетов занимает заголовок DNS header.
-Его структура в данном билете не важна, вся работа с заголовком
-уже реализована.
+Его структура в данном практикуме не важна, вся работа
+с заголовком уже реализована.
 
 В DNS query и DNS response с NXDOMAIN далее идет секция
 переменной длины, называемая question.
@@ -82,7 +82,7 @@ cmake --build build/
 Потребуется утилита `dig` (или любая утилита, способная
 отправлять DNS запросы типа A на произвольный IP адрес и порт).
 
-В одном окне терминала запустите сервер на каком-либо порту (в примере 9000):
+В одном окне терминала запустите сервер на каком-либо порту (в примере 5300):
 
 ```sh
 ./build/dns_server 5300
@@ -100,7 +100,7 @@ dig @127.0.0.1 -p 5300 my.cool.domain.ru A
 ; (1 server found)
 ;; global options: +cmd
 ;; Got answer:
-;; ->>HEADER<<- opcode: QUERY, status: RESERVED12, id: 64404
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 64404
 ;; flags: qr aa rd; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 0
 ;; WARNING: recursion requested but not available
 
